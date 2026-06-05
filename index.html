@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>小星私服 · 问卷登记 · 复制发送</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1120 0%, #111827 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 主卡片 */
+        .survey-container {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* 头部装饰 */
+        .hero {
+            background: linear-gradient(135deg, #1e2a4a, #0f172a);
+            padding: 2rem 2rem 1.8rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #E0E7FF, #A5B4FC);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #c4b5fd;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            margin-top: 0.8rem;
+        }
+
+        /* 表单主体 */
+        .form-panel {
+            padding: 2rem 2rem 2rem;
+        }
+
+        .question-block {
+            margin-bottom: 2rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .question-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #f1f5f9;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .question-label span {
+            background: #3b82f6;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 30px;
+            color: white;
+        }
+
+        textarea, input {
+            width: 100%;
+            background: #0f172a;
+            border: 1.5px solid #1e293b;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            transition: 0.2s;
+            resize: vertical;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+            background: #0a0f1c;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #475569;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* 账户卡片双栏 */
+        .account-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .account-field {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .account-field label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .hint {
+            font-size: 0.7rem;
+            color: #6b7280;
+            margin-top: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border: none;
+            padding: 1rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.25);
+        }
+
+        .submit-btn:hover {
+            transform: scale(0.98);
+            background: linear-gradient(90deg, #059669, #047857);
+            box-shadow: 0 5px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.96);
+        }
+
+        .toast-message {
+            margin-top: 1.5rem;
+            padding: 0.9rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+            border-left: 4px solid;
+        }
+
+        .success-toast {
+            background: rgba(34, 197, 94, 0.12);
+            border-left-color: #22c55e;
+            color: #bbf7d0;
+        }
+
+        .error-toast {
+            background: rgba(239, 68, 68, 0.12);
+            border-left-color: #ef4444;
+            color: #fecaca;
+        }
+
+        .info-toast {
+            background: rgba(59, 130, 246, 0.12);
+            border-left-color: #3b82f6;
+            color: #bfdbfe;
+        }
+
+        footer {
+            padding: 1rem 2rem 1.5rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #4b5563;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 550px) {
+            .form-panel {
+                padding: 1.5rem;
+            }
+            .question-block {
+                padding: 1rem;
+            }
+            .account-row {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+
+        .char-tip {
+            font-size: 0.7rem;
+            text-align: right;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+        
+        .device-badge {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 0.7rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="survey-container">
+    <div class="hero">
+        <h1>✨ 星尘问卷 · 小星私服 ✨</h1>
+        <p>分享故事 | 专属注册通道 | 安全直达群主</p>
+        <div class="badge">📋 点击按钮一键复制 → 发送给小星群主</div>
+    </div>
+
+    <div class="form-panel">
+        <form id="surveyForm">
+            <!-- 问题1：为什么要玩小星私服 -->
+            <div class="question-block">
+                <div class="question-label">
+                    📜 为什么要玩小星私服 <span>必答</span>
+                </div>
+                <textarea id="reason" rows="3" placeholder="比如：怀念经典、独特玩法、朋友都在、喜欢自创内容……" required></textarea>
+                <div class="char-tip">你的热爱，是小星存在的意义</div>
+            </div>
+
+            <!-- 问题2：稍微介绍一下自己 -->
+            <div class="question-block">
+                <div class="question-label">
+                    🧙 稍微介绍一下自己 <span>必答</span>
+                </div>
+                <textarea id="intro" rows="3" placeholder="昵称、游戏风格、喜好职业、想对服主说的话……" required></textarea>
+                <div class="char-tip">一段有趣的自白，拉近距离</div>
+            </div>
+
+            <!-- 问题3：填写你要注册的账户 (账户 + 密码，带?????占位符) -->
+            <div class="question-block">
+                <div class="question-label">
+                    🔐 注册新账户 <span>用于私服登录</span>
+                </div>
+                <div class="account-row">
+                    <div class="account-field">
+                        <label>账 户</label>
+                        <input type="text" id="account" placeholder="?????" autocomplete="off" required>
+                        <div class="hint">✨ 字母数字组合，长度3~20</div>
+                    </div>
+                    <div class="account-field">
+                        <label>密 码</label>
+                        <input type="password" id="password" placeholder="?????" autocomplete="off" required>
+                        <div class="hint">🔒 私服登录密码，请勿告知他人</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 按钮区域：复制 + 弹窗引导 -->
+            <button type="button" id="copyBtn" class="submit-btn">
+                <span>📋 一键复制问卷内容</span>
+                <span style="font-size:0.9rem;">✂️ 发送给小星群主</span>
+            </button>
+            <div id="messageBox" style="min-height: 70px;"></div>
+        </form>
+    </div>
+    <footer>
+        🛡️ 点击复制后，请将内容直接发送给小星群主（不要发给任何人除小星）<br>
+        🔑 设备码已绑定当前设备，仅用于身份识别
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ---------- 1. 设备码生成 (固定30+位乱码, 存储在localStorage, 作为用户的设备码) ----------
+        const DEVICE_KEY = 'xiaoxing_device_fingerprint';
+        
+        function generateRandomString(length = 32) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            const cryptoArray = window.crypto && window.crypto.getRandomValues ? new Uint8Array(length) : null;
+            if (cryptoArray) {
+                window.crypto.getRandomValues(cryptoArray);
+                for (let i = 0; i < length; i++) {
+                    result += chars[cryptoArray[i] % chars.length];
+                }
+                return result;
+            } else {
+                // fallback 随机
+                for (let i = 0; i < length; i++) {
+                    result += chars[Math.floor(Math.random() * chars.length)];
+                }
+                return result;
+            }
+        }
+        
+        function getOrCreateDeviceCode() {
+            let deviceCode = localStorage.getItem(DEVICE_KEY);
+            if (!deviceCode || deviceCode.length < 30) {
+                // 生成32位强随机码 (30多位乱码)
+                deviceCode = generateRandomString(32);
+                localStorage.setItem(DEVICE_KEY, deviceCode);
+            }
+            return deviceCode;
+        }
+        
+        // 固定的设备唯一码 (30多位乱码)
+        const USER_DEVICE_CODE = getOrCreateDeviceCode();
+        
+        // 生成额外的随机乱码 (每次复制都会重新生成30+位, 满足"30多位数乱码"需求)
+        function generateExtraRandomCode() {
+            return generateRandomString(32);
+        }
+        
+        // ---------- 2. 复制核心功能 ----------
+        // 获取表单填写内容并构建格式化文本
+        function buildCopyContent(extraRandomCode) {
+            const reason = document.getElementById('reason').value.trim();
+            const intro = document.getElementById('intro').value.trim();
+            const account = document.getElementById('account').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // 注意: 文本构建严格按照题目要求的格式
+            // 格式为:
+            // (1.问题) 为什么要玩小星私服
+            // (1.问题的回答) 用户答案
+            //
+            // (2.问题) 稍微介绍一下自己
+            // (2.问题的回答) 用户答案
+            //
+            // (3.账户)
+            // 账户: xxx
+            // 密码: xxx
+            //
+            // 用户的设备码: xxxxx (设备唯一标识)
+            // 30多位数乱码: xxxxx (额外随机串)
+            
+            let content = '';
+            content += `(1.问题) 为什么要玩小星私服\n`;
+            content += `(1.问题的回答) ${reason}\n\n`;
+            content += `(2.问题) 稍微介绍一下自己\n`;
+            content += `(2.问题的回答) ${intro}\n\n`;
+            content += `(3.账户)\n`;
+            content += `账户: ${account}\n`;
+            content += `密码: ${password}\n\n`;
+            content += `用户的设备码: ${USER_DEVICE_CODE}\n`;
+            content += `30多位数乱码: ${extraRandomCode}\n`;
+            
+            return content;
+        }
+        
+        // 验证表单必填项
+        function validateFormBeforeCopy() {
+            const reason = document.getElementById('reason').value.trim();
+            const intro = document.getElementById('intro').value.trim();
+            const account = document.getElementById('account').value.trim();
+            const password = document.getElementById('password').value;
+            
+            if (!reason) {
+                showMessage('请填写「为什么要玩小星私服」', 'error');
+                document.getElementById('reason').focus();
+                return false;
+            }
+            if (!intro) {
+                showMessage('请稍微介绍一下自己～', 'error');
+                document.getElementById('intro').focus();
+                return false;
+            }
+            if (!account) {
+                showMessage('请填写你要注册的账户名', 'error');
+                document.getElementById('account').focus();
+                return false;
+            }
+            if (account.length < 3) {
+                showMessage('账户名至少需要3个字符', 'error');
+                document.getElementById('account').focus();
+                return false;
+            }
+            if (!password) {
+                showMessage('请填写登录密码', 'error');
+                document.getElementById('password').focus();
+                return false;
+            }
+            if (password.length < 4) {
+                showMessage('密码长度至少4位，保证账户安全', 'error');
+                document.getElementById('password').focus();
+                return false;
+            }
+            return true;
+        }
+        
+        // 显示消息 (复用原来的提示区域)
+        function showMessage(msg, type = 'success') {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.innerHTML = '';
+            const div = document.createElement('div');
+            div.className = `toast-message ${type === 'success' ? 'success-toast' : (type === 'info' ? 'info-toast' : 'error-toast')}`;
+            div.innerHTML = type === 'success' ? `✅ ${msg}` : (type === 'info' ? `📢 ${msg}` : `❌ ${msg}`);
+            messageBox.appendChild(div);
+            setTimeout(() => {
+                if (messageBox.firstChild === div) {
+                    div.style.opacity = '0';
+                    setTimeout(() => {
+                        if (messageBox.firstChild === div) messageBox.innerHTML = '';
+                    }, 300);
+                }
+            }, 4500);
+        }
+        
+        // 复制到剪贴板 + 弹窗提醒
+        async function handleCopyAndNotify() {
+            // 1. 验证有效性
+            if (!validateFormBeforeCopy()) return;
+            
+            // 2. 生成新的临时乱码 (30多位数乱码, 每次都不同满足题目)
+            const extraRandom = generateExtraRandomCode();
+            
+            // 3. 组装最终文本
+            const finalText = buildCopyContent(extraRandom);
+            
+            // 4. 尝试复制
+            try {
+                await navigator.clipboard.writeText(finalText);
+                // 复制成功后: 弹窗 (alert 弹窗) + 下方提示
+                // 题目要求: "点击后自动复制 然后弹窗 请把以下内容发送给小星群主"
+                // 这里使用alert + 额外引导确保用户知道要发给群主且不能给别人
+                alert('📋 复制成功！\n\n请将以下内容直接发送给小星群主，切勿发送给任何人除小星。\n\n感谢你对小星私服的支持！');
+                showMessage('内容已复制到剪贴板！请前往聊天窗口，发送给小星群主 (不要发给别人哟)', 'success');
+                
+                // 可选: 在控制台输出友善提示，但不需要额外动作
+                console.log('问卷内容已复制，设备码:', USER_DEVICE_CODE, '临时乱码:', extraRandom);
+            } catch (err) {
+                console.error('复制失败:', err);
+                // 降级方案: 显示文本让用户手动复制
+                showMessage('自动复制失败，请长按下方文本框手动复制', 'error');
+                // 创建临时文本域用于手动复制
+                const textareaTemp = document.createElement('textarea');
+                textareaTemp.value = finalText;
+                document.body.appendChild(textareaTemp);
+                textareaTemp.select();
+                document.execCommand('copy'); // 兼容旧浏览器尝试
+                document.body.removeChild(textareaTemp);
+                alert('⚠️ 已尝试再次复制，若仍未成功请手动截图或复制内容。\n请把以下内容发送给小星群主，不要发给其他人。');
+                showMessage('已尝试辅助复制，请检查剪贴板或手动转发给群主', 'info');
+            }
+        }
+        
+        // 绑定按钮事件
+        const copyBtn = document.getElementById('copyBtn');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', handleCopyAndNotify);
+        }
+        
+        // 额外添加设备码小提示 (不强制显示在表单但可展示在footer附近，让用户知道设备有唯一标识)
+        const footer = document.querySelector('footer');
+        if (footer) {
+            const deviceHint = document.createElement('div');
+            deviceHint.className = 'device-badge';
+            deviceHint.style.marginTop = '12px';
+            deviceHint.style.textAlign = 'center';
+            deviceHint.style.fontSize = '0.65rem';
+            deviceHint.style.opacity = '0.7';
+            // 只显示部分码保证隐私，但实际复制时是全码
+            const shortCode = USER_DEVICE_CODE.substring(0, 8) + '...' + USER_DEVICE_CODE.substring(24, 32);
+            deviceHint.innerHTML = `🔏 当前设备指纹: ${shortCode} (仅用于问卷识别)`;
+            footer.appendChild(deviceHint);
+        }
+        
+        // 增加回车快捷辅助（不干扰）
+        const inputs = ['reason', 'intro', 'account', 'password'];
+        inputs.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && (id === 'account' || id === 'password')) {
+                        e.preventDefault();
+                        handleCopyAndNotify();
+                    }
+                });
+            }
+        });
+    })();
+</script>
+</body>
+</html>
